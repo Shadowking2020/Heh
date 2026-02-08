@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penguin Love Video</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7ff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .video-container {
+            width: 80%;
+            max-width: 600px;
+            height: 400px;
+            background-color: #fff;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        .scene.active {
+            display: flex;
+        }
+        .penguin {
+            width: 100px;
+            height: 100px;
+            background-color: #000;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .penguin::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            width: 30px;
+            height: 30px;
+            background-color: #fff;
+            border-radius: 50%;
+            border: 2px solid #000;
+        }
+        .penguin::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 35px;
+            width: 30px;
+            height: 20px;
+            background-color: #ffa500;
+            border-radius: 50%;
+        }
+        .wing {
+            position: absolute;
+            top: 30px;
+            width: 40px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+        }
+        .wing.left {
+            left: -20px;
+        }
+        .wing.right {
+            right: -20px;
+        }
+        .heart {
+            width: 50px;
+            height: 50px;
+            background-color: #ff0000;
+            position: relative;
+            transform: rotate(-45deg);
+            margin: 10px;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            width: 50px;
+            height: 50px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .heart::before {
+            top: -25px;
+            left: 0;
+        }
+        .heart::after {
+            left: 25px;
+            top: 0;
+        }
+        .sign {
+            background-color: #fff;
+            border: 2px solid #000;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .text {
+            font-size: 18px;
+            margin: 10px;
+        }
+        .wave {
+            animation: wave 1s infinite alternate;
+        }
+        .lift {
+            animation: lift 1s;
+        }
+        .nod {
+            animation: nod 1s;
+        }
+        .tired {
+            opacity: 0.7;
+        }
+        .hug {
+            animation: hug 1s;
+        }
+        .kiss {
+            animation: kiss 1s;
+        }
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(10deg); }
+        }
+        @keyframes lift {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        @keyframes nod {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(5deg); }
+        }
+        @keyframes hug {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        @keyframes kiss {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <div id="scene1" class="scene active">
+            <div class="text">Heyy Izmaa, hope you are fine.</div>
+            <div class="penguin">
+                <div class="wing left wave"></div>
+                <div class="wing right wave"></div>
+            </div>
+            <div class="text">Show a cute penguin waving both wings, smiling wide, then lifting one wing to say how much I love you. Make it silly and sweet.</div>
+        </div>
+        <div id="scene2" class="scene">
+            <div class="penguin">
+                <div class="wing left"></div>
+                <div class="wing right lift"></div>
+            </div>
+            <div class="heart"></div>
+            <div class="text">The penguin pulls out a cartoon heart, holds it toward the screen, then gently fixes it back with Izmaa written on it.</div>
+        </div>
+        <div id="scene3" class="scene">
+            <div class="penguin nod"></div>
+            <div class="text">After that, the penguin nods and says I love you so much.</div>
+        </div>
+        <div id="scene4" class="scene">
+            <div class="penguin tired"></div>
+            <div class="text">Add a soft moment where he looks a little tired and says these days my mood felt low, so I stayed quiet, but I will try to make you laugh like before.</div>
+        </div>
+        <div id="scene5" class="scene">
+            <div class="penguin hug"></div>
+            <div class="text">End with the penguin giving a hug to the air, blowing a kiss, and holding a sign that says good morning in advance.</div>
+            <div class="sign">Good Morning in Advance</div>
+        </div>
+    </div>
+
+    <script>
+        let currentScene = 1;
+        const totalScenes = 5;
+        const sceneDuration = 3000; // 3 seconds per scene
+
+        function nextScene() {
+            document.getElementById(`scene${currentScene}`).classList.remove('active');
+            currentScene++;
+            if (currentScene <= totalScenes) {
+                document.getElementById(`scene${currentScene}`).classList.add('active');
+                setTimeout(nextScene, sceneDuration);
+            }
+        }
+
+        setTimeout(nextScene, sceneDuration);
+    </script>
+</body>
+</html>
